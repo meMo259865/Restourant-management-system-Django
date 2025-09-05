@@ -1,0 +1,27 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'dist/output.css'%}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title%}base page{%endblock%}</title>
+</head>
+<body>
+  <div>
+    <header class=" header p-3 flex justify-center items-center gap-5 bg-primary w-full text-2xl font-semibold ">
+      <a href="{%url 'menu' %}" class="title">Menu</a>
+      <a href="{%url 'create_order' %}" class="title">Orders</a>
+      <a href="{%url 'display_cust' %}" class="title">Customer</a>
+    </header>
+    <content>
+      {% block content%}
+      base page content
+      {%endblock%}
+    </content>
+    <footer class="bg-secondary h-10 text-l font-semibold flex justify-center items-center">
+     <span> &copy; 2025 Alferdouse Chinese Restaurant 香格里拉餐厅. All rights reserved.</span>
+    </footer>
+  </div>
+</body>
+</html>

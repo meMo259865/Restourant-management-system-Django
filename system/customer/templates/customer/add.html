@@ -1,0 +1,27 @@
+{% extends 'base.html'%}
+{% load static%}
+{% block title%}Add customer{%endblock%}
+
+{% block content%}
+<div class="bg-primary3 flex flex-wrap flex-col items-center justify-center ">
+    
+    <h1 style="font-size: 65px;"
+         class="w-full text-center font-bold m-10  text-primary">
+         Add new customer
+    </h1>
+    <form method="POST" enctype="multipart/form-data" class="bg-primary p-10 mb-39 rounded-2xl shadow-lg" >
+        {%csrf_token%}
+        <div class="input_field">
+            <label for="cust_name">Name</label>
+            <input type="text" id="cust_name" name="cust_name" class="input">
+        </div>
+        <div class="input_field"> 
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" class="input">
+        </div>
+        <div class="flex justify-end mt-6">
+        <input type="submit" value="Save" 
+               class="rounded-2xl w-30 h-10 text-xl font-bold bg-secondary hover:bg-primary3 cursor-pointer">
+        </div>
+</div>
+{%endblock%}

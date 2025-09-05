@@ -1,0 +1,28 @@
+{% extends 'base.html'%}
+{% load static%}
+{% block title%}Alferdouse Menu{%endblock%}
+
+{% block content%}
+<div class="bg-primary3" >
+     <img src="{% static 'imgs/Alferdouse.png' %}" alt="food image" class="h-140 w-full">
+     <h1 class="text-7xl font-bold text-center h-60 p-20 ">Menu</h1>
+     <div class="menu_items flex flex-wrap justify-around items-center ">
+        {% for dish in dishes%}
+        <div class="item">
+            <img src="{{dish.dish_img.url}}" alt="dish image" class="rounded-t-2xl h-70 w-full" >
+            <h2 class="title">{{dish.dish_name}}</h2>
+            <h3 class="description">{{dish.dish_description}}</h3>
+            <h3 class="price" >{{dish.price}}</h3>
+            <div class="bottom_box">
+            <a href="{%url 'edit' dish.dish_name%}" class="small_button" >Edit</a>
+            <a href="{%url 'delete' dish.dish_id%}" class="small_button" >Delete</a>
+            </div>
+        </div>
+        {%endfor%}
+     </div>
+     <div class="large_button">
+     <a href="{%url 'add' %}" >Add new dish</a>
+     </div>
+     <br><br>
+</div>
+{%endblock%}

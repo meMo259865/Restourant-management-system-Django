@@ -1,0 +1,36 @@
+{% extends 'base.html'%}
+{% load static%}
+{% block title%}Display Customers{%endblock%}
+
+{% block content%}
+<div class="bg-primary3 flex min-h-screen flex-col items-center justify-start ">
+    
+        <h1 style="font-size: 65px;"
+             class="w-full m-10 text-center font-bold   text-primary">
+             All Customers
+        </h1>
+
+        <table class="table-auto m-10 border-collapse border border-gray-300 shadow-lg rounded-xl overflow-hidden">
+            <thead class="bg-primary text-white text-lg">
+                <tr>
+                    <th class="border border-gray-300 px-6 py-3 text-left">Name</th>
+                    <th class="border border-gray-300 px-6 py-3 text-center">Phone</th>
+                    <th class="border border-gray-300 px-6 py-3 text-center">veiw details</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+            {% for customer in customers %}
+                <tr class="hover:bg-gray-100 even:bg-gray-50">
+                    <td class="border border-gray-300 px-6 py-3">{{ customer.name }}</td>
+                    <td class="border border-gray-300 px-6 py-3 text-center">{{ customer.phone }}</td>
+                    <td class="border border-gray-300 px-6 py-3 text-center"><a href="{%url 'cust_details' customer.id%}" class="w-20 p-2 border-2 rounded-2xl text-center hover:bg-primary3 hover:text-black"> view details</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="large_button">
+             <a href="{%url 'add_customer' %}" >Add customer</a>
+         </div>
+</div>
+{%endblock%}

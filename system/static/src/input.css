@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #a3bc3e;
+  --color-primary1: #b7c879;
+  --color-primary2: #c8cea2;
+  --color-primary3: #dadfc4;
+  --color-secondary: #e9a793;;
+}
+.title{
+    @apply pb-1 border-b-2 border-transparent hover:border-primary3 hover:text-primary3 hover:font-bold;
+}
+
+.popular{
+    @apply  w-100 h-auto pb-5 bg-secondary/60 rounded-2xl hover:w-110 hover:bg-primary hover:font-bold ;
+}
+
+.item{
+    @apply w-85 h-auto pb-5 bg-primary/60 rounded-2xl m-10 hover:bg-primary hover:font-bold ;
+}
+.small_button{
+    @apply w-20 border-secondary border-2 bg-primary1 rounded-2xl text-center hover:bg-primary3 hover:text-black;
+}
+.bottom_box{
+    @apply text-lg flex justify-end-safe items-center gap-5 px-5 ;
+}
+.price{
+    @apply text-center text-2xl font-bold pb-5;
+}
+.title{
+    @apply text-center text-2xl font-bold ;
+}
+.description{
+    @apply text-center text-lg ;
+}
+.input_field{
+   @apply flex justify-center items-center gap-7 text-xl font-semibold p-4;
+}
+.input{
+    @apply w-100 h-10 rounded-2xl border-2 border-primary3 bg-primary3 ;
+}
+.button{
+    @apply w-10 h-10 text-3xl font-semibold m-1 border-primary border-2 bg-primary3 rounded-3xl text-center hover:text-black
+}
+.large_button{
+    @apply mx-auto w-80 h-auto p-2 text-center text-3xl rounded-3xl bg-primary border-3 border-primary3 font-semibold hover:text-4xl hover:text-primary3
+}

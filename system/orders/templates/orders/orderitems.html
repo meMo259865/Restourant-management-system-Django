@@ -1,0 +1,64 @@
+{% extends 'base.html'%}
+{% load static%}
+{% block title%}choose dishes{%endblock%}
+
+{% block content%}
+     <img src="{% static 'imgs/Alferdouse.png' %}" alt="food image" class="h-140 w-full">
+     <h1 class="text-7xl font-bold text-center h-60 p-20 ">Choose your order</h1>
+
+     <form method="POST" action="{% url 'save_order_items' %}">
+         {% csrf_token %}
+
+         
+        <input type="hidden" name="cust_id" value="{{ cust_id }}"> 
+
+     <div class="menu_items flex flex-wrap justify-around items-center ">
+        {% for dish in dishes%}
+        <div class="item" data-item-id="{{ dish.dish_id }}">
+            <img src="{{dish.dish_img.url}}" alt="dish image" class="rounded-t-2xl h-70 w-full" >
+            <h2 class="title">{{dish.dish_name}}</h2>
+            <h3 class="description">{{dish.dish_description}}</h3>
+            <h3 class="price" >{{dish.price}}</h3>
+            <div class="bottom_box">
+            <button  type="button" class="plus button" >+</button>
+            <span class="counter text-3xl font-bold">0</span>
+            <button  type="button" class="minus button">-</button>
+            </div>
+             
+            <input type="hidden" name="items[{{ dish.dish_id }}]" value="0" class="item-input"> 
+        </div>
+        {%endfor%}
+     </div>
+      <div class="large_button">
+        <button type="submit">Submit order</button> 
+    </div>
+     <br><br>
+</div>
+</form>
+
+
+<script>
+document.querySelectorAll(".item").forEach(itemBox => { 
+    const plusBtn = itemBox.querySelector('.plus');
+    const minusBtn = itemBox.querySelector('.minus');
+    const counterSpan = itemBox.querySelector('.counter');
+    const hiddenInput = itemBox.querySelector('.item-input');
+
+    let value = 0;
+
+    plusBtn.addEventListener("click", () => {
+        value++;
+        counterSpan.textContent = value;
+        hiddenInput.value = value;
+    });
+
+    minusBtn.addEventListener("click", () => {
+        if (value > 0) {
+            value--;
+            counterSpan.textContent = value;
+            hiddenInput.value = value;
+        }
+    });
+});
+</script>
+{%endblock%}

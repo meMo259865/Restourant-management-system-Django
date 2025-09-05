@@ -1,0 +1,62 @@
+{% extends 'base.html'%}
+{% load static%}
+{% block title%}Customer details{%endblock%}
+
+{% block content%}
+<div class="bg-primary3 flex flex-col items-center justify-center ">
+    
+    <h1 style="font-size: 65px;"
+         class="w-full text-center font-bold m-10  text-primary">
+         Customer details
+    </h1>
+    <div class="flex justify-center gap-30 items-center w-full">
+    <div class="bg-primary p-10 mb-39 rounded-2xl shadow-lg">
+        <h1 class="text-4xl font-semibold p-2">Customer information</h1>
+        <div>
+        <h2 class="text-2xl p-2">Customer name:<span class="text-3xl text-primary3 p-3 font-bold">{{customer.name}}</span></h2>
+        <h2 class="text-2xl p-2">Customer Phone:<span class="text-3xl text-primary3 p-3 font-bold">{{customer.phone}}</span></h2>
+        </div>
+    </div>
+    <div>
+  <table class="table-auto border-collapse border border-gray-300 shadow-lg rounded-xl overflow-hidden">
+    <thead class="bg-primary text-white text-lg">
+      <tr>
+        <th class="border border-gray-300 px-6 py-3 text-left">Order number</th>
+        <th class="border border-gray-300 px-6 py-3 text-left">Dish name</th>
+        <th class="border border-gray-300 px-6 py-3 text-center">Quantity</th>
+        <th class="border border-gray-300 px-6 py-3 text-center">Price</th>
+        <th class="border border-gray-300 px-6 py-3 text-center">Total price</th>
+      </tr>
+    </thead>
+    <tbody class="text-gray-700">
+      {% for item in items %}
+      <tr class="hover:bg-gray-100 even:bg-gray-50">
+        <td class="border border-gray-300 px-6 py-3">{{ item.order_number }}</td>
+        <td class="border border-gray-300 px-6 py-3 text-center">{{ item.item.dish_name }}</td>
+        <td class="border border-gray-300 px-6 py-3 text-center">{{ item.quantity }}</td>
+        <td class="border border-gray-300 px-6 py-3 text-center">{{ item.item.price }}</td>
+        <td class="border border-gray-300 px-6 py-3 text-center">{{ item.subtotal }}</td>
+      </tr>
+       {% empty %}
+          <tr>
+            <td colspan="5" class="text-center p-4">No orders found for this customer.</td>
+          </tr>
+        {% endfor %}
+    </tbody>
+  </table>
+</div>
+    </div>
+    <div class="text-3xl font-bold m-auto bg-secondary w-60 rounded-3xl p-2 mb-6 text-center ">
+    Total:{{ total }}
+    </div>
+
+    <div class="flex justify-end items-center gap-10">
+        <div class="large_button">
+            <a href="{%url 'edit_cust' customer.id%}">Update</a> 
+        </div>
+        <div class="large_button">
+            <a href="{%url 'delete_customer' customer.id%}">Delete</a> 
+        </div>
+    </div>
+</div>
+{%endblock%}
